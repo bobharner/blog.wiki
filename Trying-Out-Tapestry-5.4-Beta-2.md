@@ -16,7 +16,7 @@ For a long time, at infrequent intervals, I've been working on a little web app 
 
 Here's a screenshot of the Home page:
 
-!screenshot-original.png!
+![Screenshot: Original](http://people.apache.org/~bobharner/blog/screenshot-original.png)
 
 Component World is currently using Tapestry 5.3.6 for its view layer, Tapestry IOC 5.3.6 for its services layer, Cayenne 3.0.2 for the ORM, and Derby 10.9.1.0 for the database. Incidentally, Component World embeds the Derby database in the app, rather than as a stand-alone server, just to be different.
 
@@ -81,6 +81,7 @@ Application 'app' (version 1.0-SNAPSHOT) startup time: 635 ms to build IoC Regis
 Next, I point my browser to http://localhost:8080/components/ and immediately see a _horrible mess_. Since Tapestry 5.4 now includes Twitter Bootstrap by default, my carefully polished user interface is now completely butchered:
 
 !screenshot-bootstrap-botch.png!
+![Screenshot: Botched](http://people.apache.org/~bobharner/blog/screenshot-bootstrap-botch.png)
 
 The big yellow alert is telling me that I need to remove the zone "update" parameter (which no longer functions in 5.4, because it relied on Scriptaculous) at EntryList.tml:26:
 
