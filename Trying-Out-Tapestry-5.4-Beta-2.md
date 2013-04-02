@@ -222,8 +222,6 @@ Okay, I have now successfully upgraded Component World from Tapestry 5.3.6 to 5.
 
 I'm still using Prototype, because in Tapestry 5.4 it is still the default JavaScript foundation library.
 
-## Drying Off
-
 We could stop here. But one of the motivators to this upgrade is so I can swap out Prototype for jQuery while keeping Component World a fairly canonical Tapestry app.
 
 ### Dumping Prototype
@@ -232,20 +230,33 @@ Now let's replace Prototype with jQuery:
 
 *AppModule.java (partial)*  
 ```java
-public class EnableJQueryModule
+@Contribute(SymbolProvider.class)
+@ApplicationDefaults
+public static void switchProviderToJQuery(MappedConfiguration configuration)
 {
-    @Contribute(SymbolProvider.class)
-    @ApplicationDefaults
-    public static void switchProviderToJQuery(MappedConfiguration<String, Object> configuration)
-    {
-        configuration.add(SymbolConstants.JAVASCRIPT_INFRASTRUCTURE_PROVIDER, "jquery");
-    }
- 
-    @Contribute(Compatibility.class)
-    public static void disableScriptaculous(MappedConfiguration<Trait, Boolean> configuration)
-    {
-        configuration.add(Trait.SCRIPTACULOUS, false);
-        configuration.add(Trait.INITIALIZERS, false);
-    }
+    configuration.add(SymbolConstants.JAVASCRIPT_INFRASTRUCTURE_PROVIDER, "jquery");
+}
+
+@Contribute(Compatibility.class)
+public static void disableScriptaculous(MappedConfiguration configuration)
+{
+    configuration.add(Trait.SCRIPTACULOUS, false);
+    configuration.add(Trait.INITIALIZERS, false);
 }
 ```
+
+That's the trick, according to [Howard's blog post](http://tapestryjava.blogspot.com/2013/01/tapestry-54-jquery-support-now-in-place.html). But it didn't seem to do anything. I'm still seeing prototype.js in the browser's report of download URLs. What next?
+
+-TBD-
+
+I'm also seeing errors in the browser's JavaScript console:
+
+```
+    Uncaught ReferenceError: Tapestry is not defined 
+    Uncaught ReferenceError: T5 is not defined 
+```
+
+-TBD-
+
+## Drying Off
+
