@@ -59,7 +59,9 @@ We'll need to use the Apache staging repository for alpha releases:
 
 After Maven downloads the new dependencies, we're ready to go:
 
-```mvn jetty:run```
+```
+mvn jetty:run
+```
 
 _Actually, I prefer to use Maven from within Eclipse, using the m2e plugin. So the `jetty:run` goal is run via an Eclipse Run Configuration._
 
@@ -98,10 +100,10 @@ The Component World app has very specific style requirements -- it must have _ex
 
 Well, it's decision time, and I see four distinct options:
 
-1 Fix each CSS problem separately by adding CSS overrides in my app's CSS layout.css file.
-2 Eliminate Bootstrap entirely, keeping my existing CSS settings.
-3 Create a new customized bootstrap.css file (at http://twitter.github.com/bootstrap/customize.html), and figure out how to make Tapestry use it.
-4 Modify Tapestry itself to have the option of backward-compatible styles (i.e. Tapestry's old {{default.css}}).
+1. Fix each CSS problem separately by adding CSS overrides in my app's CSS layout.css file.
+2. Eliminate Bootstrap entirely, keeping my existing CSS settings.
+3. Create a new customized bootstrap.css file (at http://twitter.github.com/bootstrap/customize.html), and figure out how to make Tapestry use it.
+4. Modify Tapestry itself to have the option of backward-compatible styles (i.e. Tapestry's old {{default.css}}).
 
 ### Option 1: Fix each CSS problem separately
 
@@ -109,9 +111,9 @@ Since there are only a few cosmetic problems, and my app isn't very large, I cou
 
 * To fix my heading colors (which should be dried-unicorn-blood green, not Bootstrap black), I can provide a more specific CSS rule. Instead of "h2 { color: #539126; }" I can say "body h2 { color: #539126; }".
 * To fix my link colors (which should be fresh-unicorn-blood green, not blue), I can use the same trick: "body a { color: #569D2F; }". Likewise for my text sizes (h1 is 36px but should be 26px, h2 is 30px but should be 21px, etc.) and fonts.
-* The <label> elements output by the Tapestry <t:label> component are, unfortunately, assigned a "display: block" rule by Bootstrap's default layout. That makes makes each label appear on its own line, destroying the layout of my Edit Entry page. To fix that, I can just add {{class="form-inline"}} to the <t:form> elements.
-* The empty white bar near the top of the page is from an unwanted 20px of padding on my <div class="nav"> element -- because "nav" is also one of the default bootstrap class names. I can avoid this conflict merely by changing the name of my own CSS class from "nav" to "topnav".
-* The <select> and <input type="text"> elements are given a fixed width of 206 pixels by the default Bootstrap stylesheet. I can negate that by providing a more specific "width: auto" CSS rule:
+* The &lt;label&gt; elements output by the Tapestry &lt;t:label&gt; component are, unfortunately, assigned a "display: block" rule by Bootstrap's default layout. That makes makes each label appear on its own line, destroying the layout of my Edit Entry page. To fix that, I can just add {{class="form-inline"}} to the &lt;t:form&gt; elements.
+* The empty white bar near the top of the page is from an unwanted 20px of padding on my &lt;div class="nav"&gt; element -- because "nav" is also one of the default bootstrap class names. I can avoid this conflict merely by changing the name of my own CSS class from "nav" to "topnav".
+* The &lt;select&gt; and &lt;input type="text"&gt; elements are given a fixed width of 206 pixels by the default Bootstrap stylesheet. I can negate that by providing a more specific "width: auto" CSS rule:
 
 *layout.css (partial)*
 ```css
@@ -147,7 +149,7 @@ META-INF
       bootstrap.js      
 ```
 
-There remains a bit of a problem, however. Starting with 5.4, Tapestry no longer includes tapestry-specific CSS class names in its built-in components, substituting Bootstrap CSS class names instead. For example, the Grid component now emits {{<table class="table table-hover table-bordered table-striped">}} instead of {{<table class="t-data-grid">}}. So this means that, even with the bootstrap.css and bootstrap.js files disabled, many of the Tapestry built-in components will look bad without further tweaks. But for apps that don't use a lot of Tapestry built-in components, this may still be acceptable.
+There remains a bit of a problem, however. Starting with 5.4, Tapestry no longer includes tapestry-specific CSS class names in its built-in components, substituting Bootstrap CSS class names instead. For example, the Grid component now emits `&lt;table class="table table-hover table-bordered table-striped"&gt;` instead of `&lt;table class="t-data-grid"&gt;`. So this means that, even with the bootstrap.css and bootstrap.js files disabled, many of the Tapestry built-in components will look bad without further tweaks. But for apps that don't use a lot of Tapestry built-in components, this may still be acceptable.
 
 ### CSS Option 3: Create a new customized bootstrap.css file
 
@@ -155,19 +157,20 @@ Alternatively, we can make a customized bootstrap.css file (using the service at
 
 ### CSS Option 4: Modify Tapestry itself
 
-Tapestry developers _could_ modify to Tapestry so that, by default, it emits the old-style CSS class names (e.g., <table class="t-data-grid">) _and_ uses the old default.css style sheet, and then only switches to using Bootstrap-based CSS class names if a certain configuration symbol is set. Since most users of Tapestry 5.4 will be those who are upgrading _existing_ apps from earlier 5.x versions, this would be the avenue of least pain for most users. It is theoretically _possible_ for that to happen by the time the final 5.4 release comes out, but so far it doesn't look likely.
+Tapestry developers _could_ modify to Tapestry so that, by default, it emits the old-style CSS class names (e.g., &lt;table class="t-data-grid"&gt;) _and_ uses the old default.css style sheet, and then only switches to using Bootstrap-based CSS class names if a certain configuration symbol is set. Since most users of Tapestry 5.4 will be those who are upgrading _existing_ apps from earlier 5.x versions, this would be the avenue of least pain for most users. It is theoretically _possible_ for that to happen by the time the final 5.4 release comes out, but so far it doesn't look likely.
 
 CSS Option 1 is the one that makes the most sense for the Component World app, for now.
 
 ### JavaScript Fixes
 
-The ComponentWorld Home page has a form at the top that allows you to filter by entry type and entry source, and search by entry name. The _entry type_ filter is a <select> element that is submitted via a JavaScript "onchange" event that calls the "fire" event on the <form> element:
+The ComponentWorld Home page has a form at the top that allows you to filter by entry type and entry source, and search by entry name. The _entry type_ filter is a &lt;select&gt; element that is submitted via a JavaScript "onchange" event that calls the "fire" event on the &lt;form&gt; element:
 
-{code:Index.tml (partial)}
+*Index.tml (partial)*
+```
 <t:select t:id="entryType" value="selectedEntryType"
         model="entryTypeSelectModel" blankLabel="All Entries"
         onchange="this.form.fire(Tapestry.FORM_PROCESS_SUBMIT_EVENT)"/>
-{code}
+```
 
 This worked fine under Tapestry 5.3.6, but under 5.4 it does nothing at all. Doing a "this.form.submit()" instead would submit the form, but as a regular form submission. Instead, I want to trigger Tapestry's Ajax form submission. The solution (credit/thanks to Steve Eynon here!) is to use Tapestry's new JavaScript module system based on RequireJS:
 
@@ -201,7 +204,7 @@ public void initJavaScript() {
 }
 ```
 
-Step 3) Remove that nasty old "onchange" attribute from the <t:select>, leaving just this:
+Step 3) Remove that nasty old "onchange" attribute from the &lt;t:select&gt;, leaving just this:
 
 *Index.tml (partial)*  
 ```xml
@@ -209,7 +212,7 @@ Step 3) Remove that nasty old "onchange" attribute from the <t:select>, leaving 
         model="entryTypeSelectModel" blankLabel="All Entries"/>
 ```
 
-On the Admin pages the edit forms are within a zone that is initially hidden, using the {{visible="false"}} parameter of the <t:zone> component. Unfortunately, under 5.4 that "visible" parameter no longer functions (and is marked as deprecated), so now my edit forms are visible when I don't want them to be. Time for more JavaScript:
+On the Admin pages the edit forms are within a zone that is initially hidden, using the {{visible="false"}} parameter of the &lt;t:zone&gt; component. Unfortunately, under 5.4 that "visible" parameter no longer functions (and is marked as deprecated), so now my edit forms are visible when I don't want them to be. Time for more JavaScript:
 
 -TBD-
 
