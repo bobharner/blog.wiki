@@ -80,7 +80,6 @@ Application 'app' (version 1.0-SNAPSHOT) startup time: 635 ms to build IoC Regis
 
 Next, I point my browser to http://localhost:8080/components/ and immediately see a _horrible mess_. Since Tapestry 5.4 now includes Twitter Bootstrap by default, my carefully polished user interface is now completely butchered:
 
-!screenshot-bootstrap-botch.png!
 ![Screenshot: Botched](http://people.apache.org/~bobharner/blog/screenshot-bootstrap-botch.png)
 
 The big yellow alert is telling me that I need to remove the zone "update" parameter (which no longer functions in 5.4, because it relied on Scriptaculous) at EntryList.tml:26:
