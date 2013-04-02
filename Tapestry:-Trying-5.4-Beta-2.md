@@ -1,0 +1,248 @@
+#Upgrading to 5.4
+
+Tapestry 5.4 is coming.
+
+The next major version of Tapestry promises a lot of client-side improvements. There's a new JavaScript module system based on Require.js, the inclusion of Twitter Bootstrap, and a new JavaScript abstraction layer that lets you plug in your preferred JavaScript framework, with jQuery and Prototype as the initial choices.
+
+Tapestry's built-in components have been re-coded to use the new JavaScript layer rather than directly relying on Prototype and Scriptaculous. In your own apps, you can choose to use the new JavaScript layer or code directly to jQuery or Prototype. Most people will probably do the latter, unless they are writing a general-purpose component that they intend to release for others to use.
+
+Of course, just between you and me, for a while now most new Tapestry-based projects _have already_ been using jQuery. The 3rd-party [Tapestry5-jquery](http://tapestry5-jquery.com/) module from Atos WorldLine has been available for almost 3 years, and it's pretty solid.
+
+The second alpha release of Tapestry 5.4 has been out for a while now, and most early adopters are reporting that it's working pretty well. Some bugs have been found that need to be fixed, of course, but that's what an alpha release is for.
+
+## Walking Up to the Edge
+
+For a long time, at infrequent intervals, I've been working on a little web app called "Component World". It's just a simple little registry of information about Tapestry-compatible components and modules. Tapestry users have created _hundreds_ of Tapestry add-ons in the last several years, and Component World's purpose is to make it easier for people to find them. I intend for Component World to become part of the official Tapestry documentation some day, if I can ever get it finished. For compatibility, I copied the style of the Tapestry docs very closely.
+
+Here's a screenshot of the Home page:
+
+!screenshot-original.png!
+
+Component World is currently using Tapestry 5.3.6 for its view layer, Tapestry IOC 5.3.6 for its services layer, Cayenne 3.0.2 for the ORM, and Derby 10.9.1.0 for the database. Incidentally, Component World embeds the Derby database in the app, rather than as a stand-alone server, just to be different.
+
+With the Tapestry 5.4 release on the horizon, I think it's about time to upgrade Component World's Tapestry layer and see how it shakes out. We'll use the latest 5.4 release, which as of this writing is alpha 2.
+
+## Diving In
+
+Component World uses Maven, like a lot of apps these days. So upgrading the Tapestry version starts with simply changing the pom.xml, as described on the Tapestry [Download] page.
+
+But hold on, let's think about this first. Reading over [How to Upgrade], we're reminded that there are some things we should do _before_ upgrading:
+
+* *Check 3rd Party compatibility:* Is our app using any 3rd party libraries that may not be compatible with this new version of Tapestry? Such libraries usually lag behind the official Tapestry release, and certainly behind the alpha previews. We've got none. _Check._
+* *Find and replace all calls to deprecated APIs:* The "Problems" view in Eclipse shows none. _Check._
+* *Read the release notes:* They're at [Release Notes 5.4]. _Check._
+* *Upgrade one step at a time:* Component World already uses the latest stable release (5.3.6). _Check._
+
+Now we'll update the Maven POM:
+
+*pom.xml (partial)*
+```xml
+<dependency>
+  <groupId>org.apache.tapestry</groupId>
+  <artifactId>tapestry-core</artifactId>
+  <version>5.4-alpha-2</version>
+</dependency>
+```
+
+We'll need to use the Apache staging repository for alpha releases:
+
+*pom.xml (partial)*
+```xml
+<repositories>
+  ...
+  <repository>
+    <id>apache-staging</id>
+    <url>https://repository.apache.org/content/groups/staging/</url>
+  </repository>
+</repositories>
+```
+
+After Maven downloads the new dependencies, we're ready to go:
+
+```mvn jetty:run```
+
+_Actually, I prefer to use Maven from within Eclipse, using the m2e plugin. So the `jetty:run` goal is run via an Eclipse Run Configuration._
+
+Okay, the app has built and started up just fine:
+
+```
+Application 'app' (version 1.0-SNAPSHOT) startup time: 635 ms to build IoC Registry, 1,814 ms overall.
+ ______                  __             ____
+/_  __/__ ____  ___ ___ / /_______ __  / __/
+ / / / _ `/ _ \/ -_|_-</ __/ __/ // / /__ \ 
+/_/  \_,_/ .__/\__/___/\__/_/  \_, / /____/
+        /_/                   /___/  5.4-alpha-2 (development mode)
+```
+
+## Belly Flop
+
+Next, I point my browser to http://localhost:8080/components/ and immediately see a _horrible mess_. Since Tapestry 5.4 now includes Twitter Bootstrap by default, my carefully polished user interface is now completely butchered:
+
+!screenshot-bootstrap-botch.png!
+
+The big yellow alert is telling me that I need to remove the zone "update" parameter (which no longer functions in 5.4, because it relied on Scriptaculous) at EntryList.tml:26:
+
+```xml
+<t:zone id="details" t:id="details" update="show">
+```
+
+I can fix that right now, or I can dismiss the alert and deal with it later. Tapestry will remind me again every time I restart my app (if not in production mode). That's probably a little heavy-handed, especially since my {{update="show"}} zone parameter had turned off the Scriptaculous flashing yellow highlight effect anyway, but at least Tapestry is trying to be helpful.
+
+However, the bigger problem is the layout. The whitespace is borked, the link and heading colors are botched, and the text alignment is bungled. Okay, sure, those are all fixable, but it's damned annoying that upgrading to Tapestry 5.4 has totally changed the look and feel of my app. Bootstrap is great when developing a new app from scratch, but having to deal with it during a Tapestry upgrade seems like an unnecessary burden.
+
+Developers as a group tend not to be very good graphic designers -- and most really don't want to be. Bootstrap exists to provide developers with a default style palette so that our _new_ web apps can look good without a lot of pixel tweaking and CSS hand-wringing.
+
+But what about our _old_ web apps? Should we retrofit Bootstrap onto them? That means ripping out much of the existing CSS and, at the very least, updating the HTML with Bootstrap-specific CSS classes. If we stop there then we're left with a mish-mash of old and new.
+
+The Component World app has very specific style requirements -- it must have _exactly_ the same look and feel of the regular Tapestry documentation pages.
+
+Well, it's decision time, and I see four distinct options:
+
+1 Fix each CSS problem separately by adding CSS overrides in my app's CSS layout.css file.
+2 Eliminate Bootstrap entirely, keeping my existing CSS settings.
+3 Create a new customized bootstrap.css file (at http://twitter.github.com/bootstrap/customize.html), and figure out how to make Tapestry use it.
+4 Modify Tapestry itself to have the option of backward-compatible styles (i.e. Tapestry's old {{default.css}}).
+
+### Option 1: Fix each CSS problem separately
+
+Since there are only a few cosmetic problems, and my app isn't very large, I could choose to tackle each style problem separately, mostly by overriding the Bootstrap default styles by using more specific CSS rules of my own:
+
+* To fix my heading colors (which should be dried-unicorn-blood green, not Bootstrap black), I can provide a more specific CSS rule. Instead of "h2 { color: #539126; }" I can say "body h2 { color: #539126; }".
+* To fix my link colors (which should be fresh-unicorn-blood green, not blue), I can use the same trick: "body a { color: #569D2F; }". Likewise for my text sizes (h1 is 36px but should be 26px, h2 is 30px but should be 21px, etc.) and fonts.
+* The <label> elements output by the Tapestry <t:label> component are, unfortunately, assigned a "display: block" rule by Bootstrap's default layout. That makes makes each label appear on its own line, destroying the layout of my Edit Entry page. To fix that, I can just add {{class="form-inline"}} to the <t:form> elements.
+* The empty white bar near the top of the page is from an unwanted 20px of padding on my <div class="nav"> element -- because "nav" is also one of the default bootstrap class names. I can avoid this conflict merely by changing the name of my own CSS class from "nav" to "topnav".
+* The <select> and <input type="text"> elements are given a fixed width of 206 pixels by the default Bootstrap stylesheet. I can negate that by providing a more specific "width: auto" CSS rule:
+
+*layout.css (partial)*
+```css
+.category-menu SELECT, .category-menu INPUT {
+    width: auto;
+}
+```
+
+There are a few more of these, but you get the idea. If you have a large app, these tweaks can take days.
+
+### CSS Option 2: Eliminating Bootstrap
+
+For large existing apps, this may be the only practical option.
+
+Tapestry includes the default bootstrap.css in its "core" stack. Although we can prevent Tapestry from serving up the Bootstrap style sheet by avoiding use of the "core" stack, that seems impractical for many apps, since many of the built-in components require it.
+
+A better option is to create _empty_ bootstrap.css and bootstrap.js files and tell Tapestry where it is, using the SymbolConstants.BOOTSTRAP_ROOT symbol ("tapestry.bootstrap-root") symbol.  Tapestry uses that symbol as the root path for the bootstrap.css file as well as the js/bootstrap.js JavaScript file.
+
+*AppModule.java (partial)*
+```java
+configuration.add(SymbolConstants.BOOTSTRAP_ROOT, "classpath:/META-INF/assets");
+```
+
+For the above example we create the following under src/main/resources (assuming the usual Maven convention for project structure):
+
+*Location of empty bootstrap.css and bootstrap.js files*
+```
+META-INF
+  assets
+    css
+      bootstrap.css
+    js
+      bootstrap.js      
+```
+
+There remains a bit of a problem, however. Starting with 5.4, Tapestry no longer includes tapestry-specific CSS class names in its built-in components, substituting Bootstrap CSS class names instead. For example, the Grid component now emits {{<table class="table table-hover table-bordered table-striped">}} instead of {{<table class="t-data-grid">}}. So this means that, even with the bootstrap.css and bootstrap.js files disabled, many of the Tapestry built-in components will look bad without further tweaks. But for apps that don't use a lot of Tapestry built-in components, this may still be acceptable.
+
+### CSS Option 3: Create a new customized bootstrap.css file
+
+Alternatively, we can make a customized bootstrap.css file (using the service at http://twitter.github.com/bootstrap/customize.html), with our preferred styles, and arrange them as per option 2 above, with the same SymbolConstants.BOOTSTRAP_ROOT configuration added.
+
+### CSS Option 4: Modify Tapestry itself
+
+Tapestry developers _could_ modify to Tapestry so that, by default, it emits the old-style CSS class names (e.g., <table class="t-data-grid">) _and_ uses the old default.css style sheet, and then only switches to using Bootstrap-based CSS class names if a certain configuration symbol is set. Since most users of Tapestry 5.4 will be those who are upgrading _existing_ apps from earlier 5.x versions, this would be the avenue of least pain for most users. It is theoretically _possible_ for that to happen by the time the final 5.4 release comes out, but so far it doesn't look likely.
+
+CSS Option 1 is the one that makes the most sense for the Component World app, for now.
+
+### JavaScript Fixes
+
+The ComponentWorld Home page has a form at the top that allows you to filter by entry type and entry source, and search by entry name. The _entry type_ filter is a <select> element that is submitted via a JavaScript "onchange" event that calls the "fire" event on the <form> element:
+
+{code:Index.tml (partial)}
+<t:select t:id="entryType" value="selectedEntryType"
+        model="entryTypeSelectModel" blankLabel="All Entries"
+        onchange="this.form.fire(Tapestry.FORM_PROCESS_SUBMIT_EVENT)"/>
+{code}
+
+This worked fine under Tapestry 5.3.6, but under 5.4 it does nothing at all. Doing a "this.form.submit()" instead would submit the form, but as a regular form submission. Instead, I want to trigger Tapestry's Ajax form submission. The solution (credit/thanks to Steve Eynon here!) is to use Tapestry's new JavaScript module system based on RequireJS:
+
+Step 1) Create a RequireJS module in a new /src/main/resources/META-INF/modules/ directory:
+
+*entryFilter.js*  
+```javascript
+define(["t5/core/dom"], function(t5) {
+    return function(selectClientId) {
+        return t5(selectClientId).on('change', function(e) {
+            var form = this.findParent("form");
+            return form.trigger("submit");
+        });
+    };
+});
+```
+
+Step 2) Initialize the JavaScript in an AfterRender method in the page's Java class:
+
+*Index.java (partial)*  
+```java
+@Environmental
+private JavaScriptSupport javaScriptSupport;
+
+@InjectComponent
+private Select entryType;
+...
+@AfterRender
+public void initJavaScript() {
+    javaScriptSupport.require("entryFilter").with(entryType.getClientId());
+}
+```
+
+Step 3) Remove that nasty old "onchange" attribute from the <t:select>, leaving just this:
+
+*Index.tml (partial)*  
+```xml
+<t:select t:id="entryType" value="selectedEntryType"
+        model="entryTypeSelectModel" blankLabel="All Entries"/>
+```
+
+On the Admin pages the edit forms are within a zone that is initially hidden, using the {{visible="false"}} parameter of the <t:zone> component. Unfortunately, under 5.4 that "visible" parameter no longer functions (and is marked as deprecated), so now my edit forms are visible when I don't want them to be. Time for more JavaScript:
+
+-TBD-
+
+## Coming Up for Air
+
+Okay, I have now successfully upgraded Component World from Tapestry 5.3.6 to 5.4-alpha2. Everything works pretty much as before, and it looks almost exactly the same as it used to. At this point I have an app that uses a little Bootstrap styling with my own CSS overrides.
+
+I'm still using Prototype, because in Tapestry 5.4 it is still the default JavaScript foundation library.
+
+## Drying Off
+
+We could stop here. But one of the motivators to this upgrade is so I can swap out Prototype for jQuery while keeping Component World a fairly canonical Tapestry app.
+
+### Dumping Prototype
+
+Now let's replace Prototype with jQuery:
+
+*AppModule.java (partial)*  
+```java
+public class EnableJQueryModule
+{
+    @Contribute(SymbolProvider.class)
+    @ApplicationDefaults
+    public static void switchProviderToJQuery(MappedConfiguration<String, Object> configuration)
+    {
+        configuration.add(SymbolConstants.JAVASCRIPT_INFRASTRUCTURE_PROVIDER, "jquery");
+    }
+ 
+    @Contribute(Compatibility.class)
+    public static void disableScriptaculous(MappedConfiguration<Trait, Boolean> configuration)
+    {
+        configuration.add(Trait.SCRIPTACULOUS, false);
+        configuration.add(Trait.INITIALIZERS, false);
+    }
+}
+```
