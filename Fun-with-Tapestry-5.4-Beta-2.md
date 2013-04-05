@@ -1,10 +1,4 @@
-#Upgrading to 5.4
-
-<div style="float: right">
-April 3, 2013
-</div>
-
-_Here's what it's like, step by step, to upgrade an existing Tapestry web app to the new 5.4 beta._
+_Here's what it's like, step by step, to upgrade an existing Tapestry web app to the new 5.4 beta -- April, 2013_
 
 Tapestry 5.4 is coming.
 
@@ -90,7 +84,7 @@ The big yellow alert is telling me that I need to remove the zone "update" param
 <t:zone id="details" t:id="details" update="show">
 ```
 
-I can fix that right now, or I can dismiss the alert and deal with it later. Tapestry will remind me again every time I restart my app (if not in production mode). That's probably a little heavy-handed, especially since my {{update="show"}} zone parameter had turned off the Scriptaculous flashing yellow highlight effect anyway, but at least Tapestry is trying to be helpful.
+I can fix that right now, or I can dismiss the alert and deal with it later. Tapestry will remind me again every time I restart my app (if not in production mode). That's probably a little heavy-handed, especially since my **update="show"** zone parameter had turned off the Scriptaculous flashing yellow highlight effect anyway, but at least Tapestry is trying to be helpful.
 
 However, the bigger problem is the layout. The whitespace is borked, the link and heading colors are botched, and the text alignment is bungled. Okay, sure, those are all fixable, but it's damned annoying that upgrading to Tapestry 5.4 has totally changed the look and feel of my app. At this point, with this app, Bootstrap is more hindrance than help.
 
@@ -113,7 +107,7 @@ Since there are only a few cosmetic problems, and my app isn't very large, I cou
 
 * To fix my heading colors (which should be dried-unicorn-blood green, not Bootstrap black), I can provide a more specific CSS rule. Instead of "h2 { color: #539126; }" I can say "body h2 { color: #539126; }".
 * To fix my link colors (which should be fresh-unicorn-blood green, not blue), I can use the same trick: "body a { color: #569D2F; }". Likewise for my text sizes (h1 is 36px but should be 26px, h2 is 30px but should be 21px, etc.) and fonts.
-* The &lt;label&gt; elements output by the Tapestry &lt;t:label&gt; component are, unfortunately, assigned a "display: block" rule by Bootstrap's default layout. That makes makes each label appear on its own line, destroying the layout of my Edit Entry page. To fix that, I can just add {{class="form-inline"}} to the &lt;t:form&gt; elements.
+* The &lt;label&gt; elements output by the Tapestry &lt;t:label&gt; component are, unfortunately, assigned a "display: block" rule by Bootstrap's default layout. That makes makes each label appear on its own line, destroying the layout of my Edit Entry page. To fix that, I can just add **class="form-inline"** to the &lt;t:form&gt; elements.
 * The empty white bar near the top of the page is from an unwanted 20px of padding on my &lt;div class="nav"&gt; element -- because "nav" is also one of the default bootstrap class names. I can avoid this conflict merely by changing the name of my own CSS class from "nav" to "topnav".
 * The &lt;select&gt; and &lt;input type="text"&gt; elements are given a fixed width of 206 pixels by the default Bootstrap stylesheet. I can negate that by providing a more specific "width: auto" CSS rule:
 
@@ -151,7 +145,7 @@ META-INF
       bootstrap.js      
 ```
 
-There remains a bit of a problem, however. Starting with 5.4, Tapestry no longer includes tapestry-specific CSS class names in its built-in components, substituting Bootstrap CSS class names instead. For example, the Grid component now emits `&lt;table class="table table-hover table-bordered table-striped"&gt;` instead of `&lt;table class="t-data-grid"&gt;`. So this means that, even with the bootstrap.css and bootstrap.js files disabled, many of the Tapestry built-in components will look bad without further tweaks. But for apps that don't use a lot of Tapestry built-in components, this may still be acceptable.
+There remains a bit of a problem, however. Starting with 5.4, Tapestry no longer includes tapestry-specific CSS class names in its built-in components, substituting Bootstrap CSS class names instead. For example, the Grid component now emits &lt;table class="table table-hover table-bordered table-striped"&gt; instead of &lt;table class="t-data-grid"&gt;. So this means that, even with the bootstrap.css and bootstrap.js files disabled, many of the Tapestry built-in components will look bad without further tweaks. But for apps that don't use a lot of Tapestry built-in components, this may still be acceptable.
 
 ### CSS Option 3: Create a new customized bootstrap.css file
 
@@ -214,7 +208,7 @@ Step 3) Remove that nasty old "onchange" attribute from the &lt;t:select&gt;, le
         model="entryTypeSelectModel" blankLabel="All Entries"/>
 ```
 
-On the Admin pages the edit forms are within a zone that is initially hidden, using the {{visible="false"}} parameter of the &lt;t:zone&gt; component. Unfortunately, under 5.4 that "visible" parameter no longer functions (and is marked as deprecated), so now my edit forms are visible when I don't want them to be. Time for more JavaScript:
+On the Admin pages the edit forms are within a zone that is initially hidden, using the **visible="false"** parameter of the &lt;t:zone&gt; component. Unfortunately, under 5.4 that "visible" parameter no longer functions (and is marked as deprecated), so now my edit forms are visible when I don't want them to be. Time for more JavaScript:
 
 -TBD-
 
