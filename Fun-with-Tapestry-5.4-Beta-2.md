@@ -1,5 +1,9 @@
 #Upgrading to 5.4
 
+<div style="float: right">
+April 3, 2013
+</div>
+
 _Here's what it's like, step by step, to upgrade an existing Tapestry web app to the new 5.4 beta._
 
 Tapestry 5.4 is coming.
