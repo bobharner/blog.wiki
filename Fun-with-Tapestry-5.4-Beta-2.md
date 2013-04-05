@@ -168,7 +168,7 @@ The ComponentWorld Home page has a form at the top that allows you to filter by 
         onchange="this.form.fire(Tapestry.FORM_PROCESS_SUBMIT_EVENT)"/>
 ```
 
-This worked fine under Tapestry 5.3.6, but under 5.4 it does nothing at all. Doing a "this.form.submit()" instead would submit the form, but as a regular form submission. Instead, I want to trigger Tapestry's Ajax form submission. The solution (credit/thanks to Steve Eynon here!) is to use Tapestry's new JavaScript module system based on RequireJS:
+Although embarrassingly amateurish, this approach worked fine under Tapestry 5.3.6.  But under 5.4 it does nothing at all. Switching to a "this.form.submit()" would submit the form, but as a regular form submission. Instead, since this app uses Tapestry [zones](http://tapestry.apache.org/ajax-and-zones.html), I want to trigger Tapestry's AJAX form submission. The solution (credit/thanks to Steve Eynon here!) is to use Tapestry's new JavaScript module system based on RequireJS:
 
 Step 1) Create a RequireJS module in a new /src/main/resources/META-INF/modules/ directory:
 
@@ -207,6 +207,8 @@ Step 3) Remove that nasty old "onchange" attribute from the &lt;t:select&gt;, le
 <t:select t:id="entryType" value="selectedEntryType"
         model="entryTypeSelectModel" blankLabel="All Entries"/>
 ```
+
+Okay, on to the next problem...
 
 On the Admin pages the edit forms are within a zone that is initially hidden, using the **visible="false"** parameter of the &lt;t:zone&gt; component. Unfortunately, under 5.4 that "visible" parameter no longer functions (and is marked as deprecated), so now my edit forms are visible when I don't want them to be. Time for more JavaScript:
 
