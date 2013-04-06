@@ -126,7 +126,7 @@ For large existing apps, this may be the only practical option.
 
 Tapestry includes the default bootstrap.css in its "core" stack. Although we can prevent Tapestry from serving up the Bootstrap style sheet by avoiding use of the "core" stack, that seems impractical for many apps, since many of the built-in components require it.
 
-A better option is to create _empty_ bootstrap.css and bootstrap.js files and tell Tapestry where it is, using the SymbolConstants.BOOTSTRAP_ROOT symbol ("tapestry.bootstrap-root") symbol.  Tapestry uses that symbol as the root path for the bootstrap.css file as well as the js/bootstrap.js JavaScript file.
+A better option is to create _empty_ bootstrap.css and bootstrap.js files and tell Tapestry where it is, using the SymbolConstants.BOOTSTRAP_ROOT ("tapestry.bootstrap-root") symbol.  Tapestry uses that symbol as the root path for the bootstrap.css file as well as the js/bootstrap.js JavaScript file.
 
 *AppModule.java (partial)*
 ```java
