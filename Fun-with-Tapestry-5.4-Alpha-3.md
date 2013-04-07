@@ -224,14 +224,14 @@ We could stop here. But one of the motivators to this upgrade is so I can swap o
 
 ### Dumping Prototype
 
-Now let's replace Prototype with jQuery:
+Now let's replace Prototype with jQuery. To do that, 
 
 *AppModule.java (partial)*  
 ```java
-@Contribute(SymbolProvider.class)
-@ApplicationDefaults
-public static void switchProviderToJQuery(MappedConfiguration configuration)
+public static void contributeApplicationDefaults(
+            MappedConfiguration<String, String> configuration)
 {
+    ...
     configuration.add(SymbolConstants.JAVASCRIPT_INFRASTRUCTURE_PROVIDER, "jquery");
 }
 
