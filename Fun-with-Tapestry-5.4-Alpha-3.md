@@ -239,19 +239,18 @@ public static void switchProviderToJQuery(MappedConfiguration configuration)
 public static void disableScriptaculous(MappedConfiguration configuration)
 {
     configuration.add(Trait.SCRIPTACULOUS, false);
-    configuration.add(Trait.INITIALIZERS, false);
 }
 ```
 
-That's the trick, according to [Howard's blog post](http://tapestryjava.blogspot.com/2013/01/tapestry-54-jquery-support-now-in-place.html). But it didn't seem to do anything. I'm still seeing prototype.js in the browser's report of download URLs. What next?
+That's it. After restarting the app, now I'm seeing jquery.js requests in the browser instead of prototype.js.
 
--TBD-
+Of course, I'm now seeing some new errors in the browser's JavaScript console:
 
-I'm also seeing errors in the browser's JavaScript console:
+    Uncaught TypeError: Object function Event() { [native code] } has no method 'observe' keepinview.js:7
+    Uncaught TypeError: Cannot call method 'on' of null entryFilter.js:13
+    Invoking t5/core/init("checkAll", {"selector":".from .t-checklist-row input","id":"checkall"}) console.js:44
+    Uncaught TypeError: Property '$' of object [object Object] is not a function 
 
-    Uncaught ReferenceError: Tapestry is not defined 
-    Uncaught ReferenceError: T5 is not defined 
-
--TBD-
+These are clearly places where my code was relying on prototype.js being present.
 
 ## Drying Off
