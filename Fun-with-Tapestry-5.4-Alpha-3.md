@@ -65,7 +65,7 @@ _Actually, I prefer to use Maven from within Eclipse, using the m2e plugin. So t
 
 Okay, the app has built and started up just fine:
 
-    Application 'app' (version 1.0-SNAPSHOT) startup time: 635 ms to build IoC Registry, 1,814 ms overall.
+    Application 'app' (version 1.0-SNAPSHOT) startup time: 292 ms to build IoC Registry, 1,454 ms overall.
      ______                  __             ____
     /_  __/__ ____  ___ ___ / /_______ __  / __/
      / / / _ `/ _ \/ -_|_-</ __/ __/ // / /__ \ 
