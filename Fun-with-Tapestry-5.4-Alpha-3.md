@@ -22,7 +22,7 @@ Component World is currently using Tapestry 5.3.6 for its view layer, Tapestry I
 
 With the Tapestry 5.4 release on the horizon, I think it's about time to upgrade Component World's Tapestry layer and see how it shakes out. We'll use the latest 5.4 release, which as of this writing is alpha 3.
 
-Component World uses Maven. So upgrading the Tapestry version starts with simply changing the pom.xml, as described on the Tapestry [Download] page.
+Component World uses Maven. So upgrading the Tapestry version starts with simply changing the pom.xml, as described on the Tapestry [Download](http://tapestry.apache.org/download.html) page.
 
 But hold on, let's think about this first. Reading over [How to Upgrade](http://tapestry.apache.org/how-to-upgrade.html), we're reminded that there are some things we should do _before_ upgrading:
 
