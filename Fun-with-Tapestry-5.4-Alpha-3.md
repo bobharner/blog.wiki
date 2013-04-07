@@ -224,7 +224,7 @@ We could stop here. But one of the motivators to this upgrade is so I can swap o
 
 ### Dumping Prototype
 
-Now let's replace Prototype with jQuery. To do that, 
+Now let's replace Prototype with jQuery. To do that, we set the JAVASCRIPT_INFRASTRUCTURE_PROVIDER symbol to "jquery" and turn off the SCRIPTACULOUS _trait_:
 
 *AppModule.java (partial)*  
 ```java
