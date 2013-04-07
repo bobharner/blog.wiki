@@ -1,4 +1,4 @@
-_Here's what it's like, step by step, to upgrade an existing Tapestry web app to the new 5.4 alpha release -- April, 2013_
+_Here's what it's like, step by step, to upgrade an existing Tapestry web app to the new 5.4 alpha release -- as of April 2013_
 
 Tapestry 5.4 is coming.
 
