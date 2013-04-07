@@ -8,7 +8,7 @@ Tapestry's built-in components have been re-coded to use the new JavaScript laye
 
 Of course, just between you and me, for a while now most new Tapestry-based projects have _already_ been using jQuery. The 3rd-party [Tapestry5-jquery](http://tapestry5-jquery.com/) module from Atos WorldLine has been available for almost 3 years, and it's pretty solid.
 
-The second alpha release of Tapestry 5.4 has been out for a while now, and most early adopters are reporting that it's working pretty well. Some bugs have been found that need to be fixed, of course, but that's what an alpha release is for.
+The second alpha release of Tapestry 5.4 has been out for a while now, and most early adopters reported that it's working pretty well. Some bugs have been found that need to be fixed, of course, but that's what an alpha release is for.
 
 ## Walking Up to the Edge
 
@@ -20,7 +20,7 @@ I intend for Component World to become part of the official Tapestry documentati
 
 Component World is currently using Tapestry 5.3.6 for its view layer, Tapestry IOC 5.3.6 for its services layer, Cayenne 3.0.2 for the ORM, and Derby 10.9.1.0 for the database. Incidentally, Component World embeds the Derby database in the app, rather than as a stand-alone server, just to be different.
 
-With the Tapestry 5.4 release on the horizon, I think it's about time to upgrade Component World's Tapestry layer and see how it shakes out. We'll use the latest 5.4 release, which as of this writing is alpha 2.
+With the Tapestry 5.4 release on the horizon, I think it's about time to upgrade Component World's Tapestry layer and see how it shakes out. We'll use the latest 5.4 release, which as of this writing is alpha 3.
 
 Component World uses Maven. So upgrading the Tapestry version starts with simply changing the pom.xml, as described on the Tapestry [Download] page.
 
@@ -40,7 +40,7 @@ Now we'll update the Maven POM:
 <dependency>
   <groupId>org.apache.tapestry</groupId>
   <artifactId>tapestry-core</artifactId>
-  <version>5.4-alpha-2</version>
+  <version>5.4-alpha-3</version>
 </dependency>
 ```
 
@@ -70,7 +70,7 @@ Okay, the app has built and started up just fine:
     /_  __/__ ____  ___ ___ / /_______ __  / __/
      / / / _ `/ _ \/ -_|_-</ __/ __/ // / /__ \ 
     /_/  \_,_/ .__/\__/___/\__/_/  \_, / /____/
-            /_/                   /___/  5.4-alpha-2 (development mode)
+            /_/                   /___/  5.4-alpha-3 (development mode)
 
 ## Belly Flop
 
@@ -216,7 +216,7 @@ On the Admin pages the edit forms are within a zone that is initially hidden, us
 
 ## Coming Up for Air
 
-Okay, I have now successfully upgraded Component World from Tapestry 5.3.6 to 5.4-alpha2. Everything works pretty much as before, and it looks almost exactly the same as it used to. At this point I have an app that uses a little Bootstrap styling with my own CSS overrides.
+Okay, I have now successfully upgraded Component World from Tapestry 5.3.6 to 5.4-alpha3. Everything works pretty much as before, and it looks almost exactly the same as it used to. At this point I have an app that uses a little Bootstrap styling with my own CSS overrides.
 
 I'm still using Prototype, because in Tapestry 5.4 it is still the default JavaScript foundation library.
 
