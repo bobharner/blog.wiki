@@ -210,9 +210,17 @@ Step 3) Remove that nasty old "onchange" attribute from the &lt;t:select&gt;, le
 
 Okay, on to the next problem...
 
-On the Admin pages the edit forms are within a zone that is initially hidden, using the **visible="false"** parameter of the &lt;t:zone&gt; component. Unfortunately, under 5.4 that "visible" parameter no longer functions (and is marked as deprecated), so now my edit forms are visible when I don't want them to be. Time for more JavaScript:
+On the Admin pages the edit forms are within a zone that is initially hidden, using the **visible="false"** parameter of the &lt;t:zone&gt; component. Unfortunately, under 5.4 that "visible" parameter no longer functions (and is marked as deprecated), so now my edit forms are visible when I don't want them to be. This can be handled by putting a <t:if> around all the stuff in that should be initially hidden:
 
--TBD-
+*TapestryVersions.tml (partial)*
+```
+    <t:zone t:id="editZone" id="editZone" style="position: absolute; left: 37em;">
+        <t:if test="showZone">
+            -- editing-form-goes-here
+        </t:if>
+    </t:zone>
+```
+Then a simple `showZone` property in the corresponding class can be set to true or false depending on when the zone contents should be visible. Easy enough.
 
 ## Coming Up for Air
 
