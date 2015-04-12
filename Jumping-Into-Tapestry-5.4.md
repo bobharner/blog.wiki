@@ -263,4 +263,4 @@ These are clearly places where my code was relying on prototype.js being present
 
 ## Drying Off
 
-As major upgrades go, this wasn't too bad. Most of the issues were cosmetic, and since I wanted to move away from Prototype anyway, the upgrade got me most of the way there. Now I can begin to play with some of the new features in Tapestry 5.4, especially the much better JavaScript support, Less, CoffeeScript, and native Bootstrap. I now have a bright, shiny new version of Component World... and Tapestry.
+As major upgrades go, this wasn't too bad. Most of the issues were cosmetic, and since I wanted to move away from Prototype anyway, the upgrade got me most of the way there. Now I can try out some of the many new features in Tapestry 5.4, especially the much better JavaScript support, CoffeeScript, Less, and Bootstrap. I now have a bright, shiny new version of my app -- and Tapestry -- to play with.
