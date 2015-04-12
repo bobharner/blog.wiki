@@ -1,14 +1,14 @@
-_Here's what it's like, step by step, to upgrade an existing Tapestry web app to the new 5.4 alpha release -- as of April 2013_
+_Here's what it's like, step by step, to upgrade an existing Tapestry web app to the new 5.4 release -- as of April 2015_
 
 Tapestry 5.4 is coming.
 
-The next major version of [Apache Tapestry](http://tapestry.apache.org) promises a lot of client-side improvements. There's a new JavaScript module system based on Require.js, the inclusion of Twitter Bootstrap, and a new JavaScript abstraction layer that lets you plug in your preferred JavaScript framework, with jQuery and Prototype as the initial choices.
+The next major version of [Apache Tapestry](http://tapestry.apache.org) promises a lot of client-side improvements. There's a new JavaScript module system based on Require.js, the inclusion of Twitter Bootstrap, automatic runtime compiling of Less to CSS and CoffeeScript to JavaScript and a new JavaScript abstraction layer that lets you plug in your preferred JavaScript framework, with jQuery and Prototype as the initial choices.
 
 Tapestry's built-in components have been re-coded to use the new JavaScript layer rather than directly relying on Prototype and Scriptaculous. In your own apps, you can choose to use the new JavaScript layer or code directly to jQuery or Prototype. Most people will probably do the latter, unless they are writing a general-purpose component that they intend to release for others to use.
 
 Of course, just between you and me, for a while now most new Tapestry-based projects have _already_ been using jQuery. The 3rd-party [Tapestry5-jquery](http://tapestry5-jquery.com/) module from Atos WorldLine has been available for almost 3 years, and it's pretty solid.
 
-The second alpha release of Tapestry 5.4 has been out for a while now, and most early adopters reported that it's working pretty well. Some bugs have been found that need to be fixed, of course, but that's what an alpha release is for.
+Beta releases of Tapestry 5.4 has been out for a while now, and most early adopters reported that it's working pretty well. Some bugs have been found that need to be fixed, of course, but that's what beta releases is for.
 
 ## Walking Up to the Edge
 
@@ -20,13 +20,13 @@ I intend for Component World to become part of the official Tapestry documentati
 
 Component World is currently using Tapestry 5.3.6 for its view layer, Tapestry IOC 5.3.6 for its services layer, Cayenne 3.0.2 for the ORM, and Derby 10.9.1.0 for the database. Incidentally, Component World embeds the Derby database in the app, rather than as a stand-alone server, just to be different.
 
-With the Tapestry 5.4 release on the horizon, I think it's about time to upgrade Component World's Tapestry layer and see how it shakes out. We'll use the latest 5.4 release, which as of this writing is alpha 3.
+With the Tapestry 5.4 release on the horizon, I think it's about time to upgrade Component World's Tapestry layer and see how it shakes out. We'll use the latest 5.4 release, which as of this writing is beta 26.
 
 Component World uses Maven. So upgrading the Tapestry version starts with simply changing the pom.xml, as described on the Tapestry [Download](http://tapestry.apache.org/download.html) page.
 
 But hold on, let's think about this first. Reading over [How to Upgrade](http://tapestry.apache.org/how-to-upgrade.html), we're reminded that there are some things we should do _before_ upgrading:
 
-* *Check 3rd Party compatibility:* Is our app using any 3rd party libraries that may not be compatible with this new version of Tapestry? Such libraries usually lag behind the official Tapestry release, and certainly behind the alpha previews. We've got none.
+* *Check 3rd Party compatibility:* Is our app using any 3rd party libraries that may not be compatible with this new version of Tapestry? Such libraries usually lag behind the official Tapestry release, and certainly behind the beta versions. We've got none.
 * *Find and replace all calls to deprecated APIs:* The "Problems" view in Eclipse can help find these. (For Component World the only problems are warnings from Cayenne, saying "serializable class XXX does not declare a static final serialVersionUID field". They're harmless.)
 * *Read the release notes:* They're at [Release Notes 5.4](http://tapestry.apache.org/release-notes-54.html).
 * *Upgrade one step at a time:* Component World already uses the latest stable release (5.3.6), so we're okay there.
@@ -40,11 +40,11 @@ Now we'll update the Maven POM:
 <dependency>
   <groupId>org.apache.tapestry</groupId>
   <artifactId>tapestry-core</artifactId>
-  <version>5.4-alpha-3</version>
+  <version>5.4-beta-26</version>
 </dependency>
 ```
 
-We'll need to use the Apache staging repository for alpha releases:
+We'll need to use the Apache staging repository for beta releases:
 
 *pom.xml (partial)*
 ```xml
@@ -70,7 +70,7 @@ Okay, the app has built and started up just fine:
     /_  __/__ ____  ___ ___ / /_______ __  / __/
      / / / _ `/ _ \/ -_|_-</ __/ __/ // / /__ \ 
     /_/  \_,_/ .__/\__/___/\__/_/  \_, / /____/
-            /_/                   /___/  5.4-alpha-3 (development mode)
+            /_/                   /___/  5.4-beta-26 (development mode)
 
 ## Belly Flop
 
@@ -224,7 +224,7 @@ Then a simple `showZone` property in the corresponding class can be set to true 
 
 ## Coming Up for Air
 
-Okay, I have now successfully upgraded Component World from Tapestry 5.3.6 to 5.4-alpha3. Everything works pretty much as before, and it looks almost exactly the same as it used to. At this point I have an app that uses a little Bootstrap styling with my own CSS overrides.
+Okay, I have now successfully upgraded Component World from Tapestry 5.3.6 to 5.4-beta-26. Everything works pretty much as before, and it looks almost exactly the same as it used to. At this point I have an app that uses a little Bootstrap styling with my own CSS overrides.
 
 I'm still using Prototype, because in Tapestry 5.4 it is still the default JavaScript foundation library.
 
@@ -262,3 +262,5 @@ Of course, I'm now seeing some new errors in the browser's JavaScript console:
 These are clearly places where my code was relying on prototype.js being present.
 
 ## Drying Off
+
+As major upgrades go, this wasn't too bad. Most of the issues were cosmetic, and since I wanted to move away from Prototype anyway, the upgrade got me most of the way there. Now I can begin to play with some of the new features in Tapestry 5.4, especially the much better JavaScript support, Less, CoffeeScript, and native Bootstrap. I now have a bright, shiny new version of Component World... and Tapestry.
