@@ -214,7 +214,7 @@ On the Admin pages the edit forms are within a zone that is initially hidden, us
 
 *TapestryVersions.tml (partial)*
 ```
-    <t:zone t:id="editZone" id="editZone" style="position: absolute; left: 37em;">
+    <t:zone t:id="editZone" id="editZone">
         <t:if test="showZone">
             -- editing-form-goes-here
         </t:if>
