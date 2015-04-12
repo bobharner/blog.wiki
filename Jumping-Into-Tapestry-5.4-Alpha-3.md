@@ -1,0 +1,1 @@
+Sorry, this blog post has been renamed to [Jumping Into Tapestry 5.4](wiki/Jumping-Into-Tapestry-5.4)
