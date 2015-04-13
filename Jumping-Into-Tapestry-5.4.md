@@ -4,7 +4,7 @@ _[Note: this blog post was originally written for 5.4 Alpha 3 but has been updat
 
 Tapestry 5.4 is coming.
 
-The next major version of [Apache Tapestry](http://tapestry.apache.org) promises a lot of client-side improvements. There's a new [JavaScript module system](http://tapestry.apache.org/javascript-modules.html) based on Require.js, the inclusion of Twitter Bootstrap, automatic runtime compiling of Less to CSS and [CoffeeScript to JavaScript](https://tapestry.apache.org/coffeescript.html) and a new JavaScript abstraction layer that lets you plug in your preferred JavaScript framework, with jQuery and Prototype as the initial choices.
+The next major version of [Apache Tapestry](http://tapestry.apache.org) promises a lot of client-side improvements. There's a new [JavaScript module system](http://tapestry.apache.org/javascript-modules.html) based on Require.js, the inclusion of Bootstrap CSS, automatic runtime compiling of Less to CSS and [CoffeeScript to JavaScript](https://tapestry.apache.org/coffeescript.html) and a new JavaScript abstraction layer that lets you plug in your preferred JavaScript framework, with jQuery and Prototype as the initial choices.
 
 Tapestry's built-in components have been re-coded to use the new JavaScript layer rather than directly relying on Prototype and Scriptaculous. In your own apps, you can choose to use the new JavaScript layer or code directly to jQuery or Prototype. Most people will probably do the latter, unless they are writing a general-purpose component that they intend to release for others to use.
 
@@ -76,7 +76,7 @@ Okay, the app has built and started up just fine:
 
 ## Belly Flop
 
-Next, I point my browser to http://localhost:8080/components/ and immediately see a _horrible mess_. Since Tapestry 5.4 now includes Twitter Bootstrap by default, my carefully polished user interface is now butchered:
+Next, I point my browser to http://localhost:8080/components/ and immediately see a _horrible mess_. Since Tapestry 5.4 now includes Bootstrap CSS by default, my carefully polished user interface is now butchered:
 
 ![Screenshot: Botched](http://people.apache.org/~bobharner/blog/screenshot-bootstrap-botch.png)
 
@@ -100,7 +100,7 @@ Well, it's decision time, and I see four distinct options:
 
 1. Fix each CSS problem separately by adding CSS overrides in my app's CSS layout.css file.
 2. Eliminate Bootstrap entirely, keeping my existing CSS settings.
-3. Create a new customized bootstrap.css file (at http://twitter.github.com/bootstrap/customize.html), and figure out how to make Tapestry use it.
+3. Create a new customized bootstrap.css file (at http://getbootstrap.com/customize/), and figure out how to make Tapestry use it.
 4. Modify Tapestry itself to have the option of backward-compatible styles (i.e. Tapestry's old default.css file).
 
 ### Option 1: Fix each CSS problem separately
@@ -151,7 +151,7 @@ There remains a bit of a problem, however. Starting with 5.4, Tapestry no longer
 
 ### CSS Option 3: Create a new customized bootstrap.css file
 
-Alternatively, we can make a customized bootstrap.css file (using the service at http://twitter.github.com/bootstrap/customize.html), with our preferred styles, and arrange them as per option 2 above, with the same SymbolConstants.BOOTSTRAP_ROOT configuration added.
+Alternatively, we can make a customized bootstrap.css file (using the service at http://getbootstrap.com/customize/), with our preferred styles, and arrange them as per option 2 above, with the same SymbolConstants.BOOTSTRAP_ROOT configuration added.
 
 ### CSS Option 4: Modify Tapestry itself
 
