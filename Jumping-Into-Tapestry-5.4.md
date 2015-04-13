@@ -4,13 +4,13 @@ _[Note: this blog post was originally written for 5.4 Alpha 3 but has been updat
 
 Tapestry 5.4 is coming.
 
-The next major version of [Apache Tapestry](http://tapestry.apache.org) promises a lot of client-side improvements. There's a new JavaScript module system based on Require.js, the inclusion of Twitter Bootstrap, automatic runtime compiling of Less to CSS and CoffeeScript to JavaScript and a new JavaScript abstraction layer that lets you plug in your preferred JavaScript framework, with jQuery and Prototype as the initial choices.
+The next major version of [Apache Tapestry](http://tapestry.apache.org) promises a lot of client-side improvements. There's a new [JavaScript module system](http://tapestry.apache.org/javascript-modules.html) based on Require.js, the inclusion of Twitter Bootstrap, automatic runtime compiling of Less to CSS and [CoffeeScript to JavaScript](https://tapestry.apache.org/coffeescript.html) and a new JavaScript abstraction layer that lets you plug in your preferred JavaScript framework, with jQuery and Prototype as the initial choices.
 
 Tapestry's built-in components have been re-coded to use the new JavaScript layer rather than directly relying on Prototype and Scriptaculous. In your own apps, you can choose to use the new JavaScript layer or code directly to jQuery or Prototype. Most people will probably do the latter, unless they are writing a general-purpose component that they intend to release for others to use.
 
 Of course, just between you and me, for a while now most new Tapestry-based projects have _already_ been using jQuery. The 3rd-party [Tapestry5-jquery](http://tapestry5-jquery.com/) module from Atos WorldLine has been available for almost 3 years, and it's pretty solid.
 
-Beta releases of Tapestry 5.4 has been out for a while now, and most early adopters reported that it's working pretty well. Some bugs have been found that need to be fixed, of course, but that's what beta releases is for.
+Alpha and Beta releases of Tapestry 5.4 has been out for a while now, and most early adopters report that it's working pretty well. Some bugs have been found that need to be fixed, of course, but that's what beta releases is for.
 
 ## Walking Up to the Edge
 
