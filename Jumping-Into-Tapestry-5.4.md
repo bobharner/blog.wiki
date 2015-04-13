@@ -1,4 +1,6 @@
-_Here's what it's like, step by step, to upgrade an existing Tapestry web app to the latest 5.4 beta -- as of April 2015_
+**Here's what it's like, step by step, to upgrade an existing Tapestry web app to the latest 5.4 beta -- as of April 2015**
+
+_[Note: this blog post was originally written for 5.4 Alpha 3 but has been updated for beta 26 -- BH 2014-03-14]_
 
 Tapestry 5.4 is coming.
 
