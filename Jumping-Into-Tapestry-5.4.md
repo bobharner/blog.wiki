@@ -1,16 +1,16 @@
-**Here's what it's like, step by step, to upgrade an existing Tapestry web app to the latest 5.4 beta -- as of April 2015**
+**Here's what it's like, step by step, to upgrade an existing Tapestry web app to the latest 5.4 version -- as of August 2016**
 
 _[Note: this blog post was originally written for 5.4 Alpha 3 but has been updated for the release 5.4 version -- BH 2016-08-13]_
 
-Tapestry 5.4 is coming.
+Tapestry 5.4 is here!
 
-The next major version of [Apache Tapestry](http://tapestry.apache.org) promises a lot of client-side improvements. There's a new [JavaScript module system](http://tapestry.apache.org/javascript-modules.html) based on Require.js, the inclusion of Bootstrap CSS, automatic runtime compiling of Less to CSS and [CoffeeScript to JavaScript](https://tapestry.apache.org/coffeescript.html) and a new JavaScript abstraction layer that lets you plug in your preferred JavaScript framework, with jQuery and Prototype as the initial choices.
+The next major version of [Apache Tapestry](http://tapestry.apache.org) offers a lot of client-side improvements over the 5.3.x series. There's a new [JavaScript module system](http://tapestry.apache.org/javascript-modules.html) based on Require.js, the inclusion of Bootstrap CSS, automatic runtime compiling of Less to CSS and [CoffeeScript to JavaScript](https://tapestry.apache.org/coffeescript.html) and a new JavaScript abstraction layer that lets you plug in your preferred JavaScript framework, with jQuery and Prototype as the initial choices.
 
 Tapestry's built-in components have been re-coded to use the new JavaScript layer rather than directly relying on Prototype and Scriptaculous. In your own apps, you can choose to use the new JavaScript layer or code directly to jQuery or Prototype. Most people will probably do the latter, unless they are writing a general-purpose component that they intend to release for others to use.
 
-Of course, just between you and me, for a while now most new Tapestry-based projects have _already_ been using jQuery. The 3rd-party [Tapestry5-jquery](http://tapestry5-jquery.com/) module from Atos WorldLine has been available for almost 3 years, and it's pretty solid.
+Of course, just between you and me, for several years now most new Tapestry-based projects have _already_ been using jQuery. The 3rd-party [Tapestry5-jquery](http://tapestry5-jquery.com/) module from Atos WorldLine has been available for more than 4 years, and it's pretty solid.
 
-Alpha and Beta releases of Tapestry 5.4 has been out for a while now, and most early adopters report that it's working pretty well. Some bugs have been found that need to be fixed, of course, but that's what beta releases is for.
+Tapestry 5.4 has been out for a while now, and most adopters report that it's working pretty well. Some bugs were found and fixed in the alphas and betas, but the 5.4 release is solid.
 
 ## Walking Up to the Edge
 
@@ -22,7 +22,7 @@ I intend for Component World to become part of the official Tapestry documentati
 
 Component World is currently using Tapestry 5.3.6 for its view layer, Tapestry IOC 5.3.6 for its services layer, Cayenne 3.0.2 for the ORM, and Derby 10.9.1.0 for the database. Incidentally, Component World embeds the Derby database in the app, rather than as a stand-alone server, just to be different.
 
-With the Tapestry 5.4 release on the horizon, I think it's about time to upgrade Component World's Tapestry layer and see how it shakes out. We'll use the latest 5.4 release, which as of this writing is beta 26.
+With the Tapestry 5.4 release, I think it's about time to upgrade Component World's Tapestry layer and see how it shakes out. We'll use the latest 5.4 release, which as of this writing is 5.4.1.
 
 Component World uses Maven. So upgrading the Tapestry version starts with simply changing the pom.xml, as described on the Tapestry [Download](http://tapestry.apache.org/download.html) page.
 
@@ -42,7 +42,7 @@ Now we'll update the Maven POM:
 <dependency>
   <groupId>org.apache.tapestry</groupId>
   <artifactId>tapestry-core</artifactId>
-  <version>5.4-beta-26</version>
+  <version>5.4.1</version>
 </dependency>
 ```
 
@@ -72,7 +72,7 @@ Okay, the app has built and started up just fine:
     /_  __/__ ____  ___ ___ / /_______ __  / __/
      / / / _ `/ _ \/ -_|_-</ __/ __/ // / /__ \ 
     /_/  \_,_/ .__/\__/___/\__/_/  \_, / /____/
-            /_/                   /___/  5.4-beta-26 (development mode)
+            /_/                   /___/  5.4.1 (development mode)
 
 ## Belly Flop
 
@@ -88,7 +88,7 @@ The big yellow alert is telling me that I need to remove the zone "update" param
 
 I can fix that right now, or I can dismiss the alert and deal with it later. Tapestry will remind me again every time I restart my app (if not in production mode). That's probably a little heavy-handed, especially since my **update="show"** zone parameter had turned off the Scriptaculous flashing yellow highlight effect anyway, but at least Tapestry is trying to be helpful.
 
-However, the bigger problem is the layout. The whitespace is borked, the link and heading colors are botched, and the text alignment is bungled. Okay, sure, those are all fixable, but it's damned annoying that upgrading to Tapestry 5.4 has totally changed the look and feel of my app. At this point, with this app, Bootstrap is more hindrance than help.
+However, the bigger problem is the layout. The whitespace is borked, the link and heading colors are botched, and the text alignment is bungled. Okay, sure, those are all fixable, but it's annoying that upgrading to Tapestry 5.4 has totally changed the look and feel of my app. At this point, with this app, Bootstrap is more hindrance than help.
 
 Sure, developers as a group tend not to be very good graphic designers -- and most really don't want to be. Bootstrap exists to provide developers with a default style palette so that our _new_ web apps can look good without a lot of pixel tweaking and CSS hand-wringing.
 
@@ -155,7 +155,7 @@ Alternatively, we can make a customized bootstrap.css file (using the service at
 
 ### CSS Option 4: Modify Tapestry itself
 
-Tapestry committers _could_ modify to Tapestry so that, by default, it emits the old-style CSS class names (e.g., &lt;table class="t-data-grid"&gt;) _and_ uses the old default.css style sheet, and then only switches to using Bootstrap-based CSS class names if a certain configuration symbol is set. Since most users of Tapestry 5.4 will be those who are upgrading _existing_ apps from earlier 5.x versions, this would be the avenue of least pain for most users. It is theoretically _possible_ for that to happen by the time the final 5.4 release comes out, but so far it doesn't look likely.
+Tapestry committers _could_ modify to Tapestry so that, by default, it emits the old-style CSS class names (e.g., &lt;table class="t-data-grid"&gt;) _and_ uses the old default.css style sheet, and then only switches to using Bootstrap-based CSS class names if a certain configuration symbol is set. Since most users of Tapestry 5.4 will be those who are upgrading _existing_ apps from earlier 5.x versions, this would be the avenue of least pain for most users. It is theoretically _possible_ for that to happen, but so far it doesn't look likely.
 
 CSS Option 1 is the one that makes the most sense for the Component World app, for now.
 
@@ -226,7 +226,7 @@ Then a simple `showZone` property in the corresponding class can be set to true 
 
 ## Coming Up for Air
 
-Okay, I have now successfully upgraded Component World from Tapestry 5.3.6 to 5.4-beta-26. Everything works pretty much as before, and it looks almost exactly the same as it used to. At this point I have an app that uses a little Bootstrap styling with my own CSS overrides.
+Okay, I have now successfully upgraded Component World from Tapestry 5.3.6 to 5.4.1. Everything works pretty much as before, and it looks almost exactly the same as it used to. At this point I have an app that uses a little Bootstrap styling with my own CSS overrides.
 
 I'm still using Prototype, because in Tapestry 5.4 it is still the default JavaScript foundation library.
 
