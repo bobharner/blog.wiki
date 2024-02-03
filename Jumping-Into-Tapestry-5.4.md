@@ -31,7 +31,7 @@ But hold on, let's think about this first. Reading over [How to Upgrade](http://
 * *Check 3rd Party compatibility:* Is our app using any 3rd party libraries that may not be compatible with this new version of Tapestry? Such libraries usually lag behind the official Tapestry release, and certainly behind the beta versions. We've got none.
 * *Find and replace all calls to deprecated APIs:* The "Problems" view in Eclipse can help find these. (For Component World the only problems are warnings from Cayenne, saying "serializable class XXX does not declare a static final serialVersionUID field". They're harmless.)
 * *Read the release notes:* They're at [Release Notes 5.4](http://tapestry.apache.org/release-notes-54.html).
-* *Upgrade one step at a time:* Component World already uses the latest stable release (5.3.6), so we're okay there.
+* *Upgrade one step at a time:* Component World already uses the latest 5.3.x stable release (5.3.6), so we're okay there.
 
 ## Diving In
 
@@ -44,19 +44,6 @@ Now we'll update the Maven POM:
   <artifactId>tapestry-core</artifactId>
   <version>5.4.1</version>
 </dependency>
-```
-
-We'll need to use the Apache staging repository for beta releases:
-
-*pom.xml (partial)*
-```xml
-<repositories>
-  ...
-  <repository>
-    <id>apache-staging</id>
-    <url>https://repository.apache.org/content/groups/staging/</url>
-  </repository>
-</repositories>
 ```
 
 After Maven downloads the new dependencies, we're ready to go:
